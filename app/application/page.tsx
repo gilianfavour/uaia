@@ -56,6 +56,7 @@ export default function ApplicationRoutePage() {
   const [formData, setFormData] = useState<FormState>(initialFormState);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('Mobile Money');
   const [documents, setDocuments] = useState({ cv: '', nationalId: '', certificate: '' });
+  const [submitted, setSubmitted] = useState(false);
 
   const updateField = (field: keyof FormState, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -68,6 +69,68 @@ export default function ApplicationRoutePage() {
   const handlePrevious = () => {
     setCurrentStep((prev) => Math.max(prev - 1, 0));
   };
+
+  const handleSubmit = () => {
+    setSubmitted(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  if (submitted) {
+    return (
+      <section className="mx-auto max-w-2xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="overflow-hidden rounded-[2.5rem] border border-emerald-900/10 bg-white shadow-[0_30px_100px_rgba(4,34,24,0.08)]">
+          <div className="bg-emerald-950 p-10 text-center text-white sm:p-12 lg:p-14">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-amber-400">
+              <svg className="h-8 w-8 text-emerald-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <h1 className="mt-6 text-3xl font-black tracking-tight sm:text-4xl">Application Submitted</h1>
+            <p className="mx-auto mt-4 max-w-lg text-base leading-8 text-emerald-100/80">
+              Thank you, <span className="font-semibold text-amber-400">{formData.fullName || 'Applicant'}</span>. Your membership application has been received successfully.
+            </p>
+          </div>
+
+          <div className="space-y-5 p-8 sm:p-10 lg:p-12">
+            <div className="rounded-2xl border border-emerald-100 bg-emerald-50/70 p-6">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-800">What happens next?</h2>
+              <ul className="mt-5 space-y-4 text-sm leading-7 text-slate-700">
+                <li className="flex items-start gap-3">
+                  <svg className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <span><strong className="text-emerald-950">Review period:</strong> The membership committee will review your application within 3&ndash;5 business days.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <svg className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                  </svg>
+                  <span><strong className="text-emerald-950">Status update:</strong> You will receive an email notification once a decision has been made on your application.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <svg className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  <span><strong className="text-emerald-950">Secure access:</strong> Your credentials and documents are handled with strict confidentiality in line with our data policy.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
+              <a
+                href="/"
+                className="inline-block rounded-xl bg-emerald-950 px-8 py-4 text-center font-extrabold text-white shadow-lg transition-all duration-200 hover:bg-emerald-900 hover:shadow-xl active:scale-[0.98]"
+              >
+                Return Home
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   const isCompleted = (index: number) => index < currentStep;
   const isActive = (index: number) => index === currentStep;
@@ -398,7 +461,7 @@ export default function ApplicationRoutePage() {
               </button>
               <button
                 type="button"
-                onClick={handleNext}
+                onClick={currentStep === steps.length - 1 ? handleSubmit : handleNext}
                 className="rounded-xl bg-amber-400 px-6 py-3 font-bold text-emerald-950 transition-all duration-200 hover:scale-[1.01] hover:bg-amber-500"
               >
                 {currentStep === steps.length - 1 ? 'Submit Application' : 'Next Step'}

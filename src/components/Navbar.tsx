@@ -6,8 +6,8 @@ import { useState } from "react";
 const navItems = [
   { label: "Home", href: "/" },
   { label: "Members", href: "/members" },
-  { label: "Application Guide", href: "/application" },
-  { label: "Updates", href: "/blogs" },
+  { label: "Application Guide", href: "/application-guide" },
+  { label: "Updates", href: "/updates" },
   { label: "Events", href: "/events" },
   { label: "Leadership", href: "/leadership" },
 ];

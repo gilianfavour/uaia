@@ -1,3 +1,8 @@
+"use client";
+
+import Link from "next/link";
+import { useState, useEffect } from "react";
+
 const metrics = [
   { label: "Registered Members", value: "800+" },
   { label: "Certified Practitioners", value: "240" },
@@ -29,63 +34,110 @@ const quickLinks = [
   { label: "Events", href: "/events" },
 ];
 
-export default function HomePage() {
-  return (
-    <main className="min-h-screen bg-[#f8f9f6] px-4 py-10 text-slate-700 sm:px-6 lg:px-8 lg:py-16">
-      <section className="mx-auto max-w-7xl py-12 sm:py-16 lg:py-24">
-        <div className="overflow-hidden rounded-[2.5rem] border border-emerald-900/10 bg-[linear-gradient(135deg,_#f8fdf7_0%,_#f2fbe7_100%)] p-8 shadow-[0_30px_100px_rgba(4,34,24,0.08)] sm:p-10 lg:p-16">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-            <div className="max-w-2xl motion-reveal">
-              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-emerald-800">
-                Uganda Association for Impact Assessment
-              </p>
-              <h1 className="mt-6 text-4xl font-black leading-[0.95] tracking-[-0.03em] text-emerald-950 sm:text-5xl lg:text-6xl">
-                A bold environmental platform built to lead, guide, and inspire.
-              </h1>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-                This premium prototype pairs deep environmental green, bold structure, and fluid motion to create a confident public experience for impact assessment in Uganda.
-              </p>
+const heroSlides = [
+  {
+    label: "Field Assessment",
+    gradient: "from-emerald-950 via-emerald-900 to-slate-900",
+    pattern:
+      "radial-gradient(circle at 25% 30%, rgba(5,150,105,0.3) 0%, transparent 50%), radial-gradient(circle at 70% 60%, rgba(247,201,72,0.15) 0%, transparent 40%), radial-gradient(circle at 45% 80%, rgba(6,95,70,0.4) 0%, transparent 45%)",
+  },
+  {
+    label: "Community Engagement",
+    gradient: "from-slate-900 via-emerald-950 to-emerald-900",
+    pattern:
+      "radial-gradient(circle at 75% 25%, rgba(247,201,72,0.2) 0%, transparent 45%), radial-gradient(circle at 30% 70%, rgba(5,150,105,0.35) 0%, transparent 50%), radial-gradient(circle at 60% 45%, rgba(6,95,70,0.3) 0%, transparent 40%)",
+  },
+  {
+    label: "Policy Review",
+    gradient: "from-emerald-950 via-slate-900 to-emerald-900",
+    pattern:
+      "radial-gradient(circle at 40% 20%, rgba(6,95,70,0.4) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(247,201,72,0.15) 0%, transparent 40%), radial-gradient(circle at 15% 65%, rgba(5,150,105,0.25) 0%, transparent 45%)",
+  },
+];
 
-              <div className="mt-8 flex flex-wrap gap-4">
-                <a
-                  href="/application"
-                  className="rounded-xl bg-amber-400 px-8 py-4 font-extrabold text-emerald-950 shadow-lg shadow-amber-400/20 transition-all duration-200 hover:scale-105 hover:bg-amber-500"
-                >
-                  Apply for Membership
-                </a>
-                <a
-                  href="/member"
-                  className="rounded-xl border border-emerald-800/20 px-8 py-4 font-semibold text-emerald-900 transition-colors duration-200 hover:bg-emerald-50"
-                >
-                  Renew Portal
-                </a>
-              </div>
+export default function HomePage() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <main className="min-h-screen bg-[#f8f9f6] text-slate-700">
+      {/* ─── Hero Carousel ─── */}
+      <section className="relative flex min-h-[90vh] items-center overflow-hidden">
+        {/* Background slides */}
+        {heroSlides.map((slide, index) => (
+          <div
+            key={slide.label}
+            className={`absolute inset-0 bg-gradient-to-br ${slide.gradient} transition-opacity duration-1000 ease-in-out ${
+              index === activeSlide ? "opacity-100" : "opacity-0"
+            }`}
+            style={{ backgroundImage: slide.pattern }}
+          />
+        ))}
+
+        {/* Geometric overlays */}
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute -left-20 -top-20 h-80 w-80 rounded-full border border-emerald-700/20 blur-sm" />
+          <div className="absolute -bottom-16 -right-16 h-96 w-96 rounded-full border border-amber-400/10 blur-sm" />
+          <div className="absolute left-1/3 top-1/4 h-0.5 w-32 rotate-45 bg-emerald-600/20" />
+          <div className="absolute bottom-1/3 right-1/4 h-0.5 w-24 -rotate-12 bg-amber-400/20" />
+        </div>
+
+        {/* Gradient fade at bottom */}
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-emerald-950 to-transparent" />
+
+        {/* Carousel content card — sits on top of images */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="max-w-3xl motion-reveal rounded-[2rem] border border-emerald-800/30 bg-emerald-950/90 p-8 shadow-[0_30px_100px_rgba(4,34,24,0.3)] backdrop-blur-lg sm:p-10 lg:p-12">
+            <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-emerald-200">
+              <span className="flex h-2 w-2 rounded-full bg-amber-400" />
+              {heroSlides[activeSlide].label}
             </div>
 
-            <div className="relative motion-reveal-delay-1 motion-float">
-              <div className="absolute inset-0 rounded-[2rem] bg-[radial-gradient(circle,_rgba(247,201,72,0.2),_transparent_70%)] blur-3xl" />
-              <div className="relative overflow-hidden rounded-[2rem] border border-emerald-900/10 bg-emerald-950 p-3 shadow-[0_22px_70px_rgba(2,35,24,0.18)]">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.6rem] border border-white/10 bg-[linear-gradient(135deg,_rgba(255,255,255,0.18)_0%,_rgba(255,255,255,0)_40%,_rgba(250,204,21,0.16)_100%)]">
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,_rgba(255,255,255,0.28),_transparent_30%),radial-gradient(circle_at_80%_30%,_rgba(253,224,71,0.18),_transparent_30%),radial-gradient(circle_at_60%_80%,_rgba(74,222,128,0.2),_transparent_35%)]" />
-                  <div className="absolute left-6 top-6 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-emerald-50 backdrop-blur">
-                    Environmental Practice
-                  </div>
-                  <div className="absolute right-6 top-6 rounded-full border border-amber-400/40 bg-amber-400/20 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-amber-200 backdrop-blur">
-                    Motion
-                  </div>
-                  <div className="absolute inset-0 bg-[linear-gradient(135deg,_rgba(255,255,255,0.1)_0%,_rgba(6,95,70,0.15)_100%)]" style={{ animation: "pan 14s ease-in-out infinite" }} />
-                  <div className="absolute left-0 top-[22%] h-32 w-32 rounded-full border border-white/20 bg-white/10 blur-2xl" />
-                  <div className="absolute bottom-0 right-0 h-44 w-44 rounded-full border border-amber-300/20 bg-amber-400/20 blur-3xl" />
-                  <div className="absolute bottom-6 left-6 right-6 rounded-[1.25rem] border border-white/20 bg-white/10 p-5 backdrop-blur-lg">
-                    <p className="text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-emerald-100">
-                      Live environmental focus
-                    </p>
-                    <p className="mt-3 text-sm leading-7 text-emerald-50/90">
-                      Standards, review practice, and field readiness continue to advance through stronger professional networks.
-                    </p>
-                  </div>
-                </div>
-              </div>
+            <h1 className="mt-8 text-5xl font-black leading-[0.95] tracking-[-0.03em] text-white sm:text-6xl lg:text-7xl">
+              Uganda Association
+              <br />
+              <span className="text-amber-400">for Impact Assessment</span>
+            </h1>
+
+            <p className="mt-6 max-w-xl text-lg leading-8 text-emerald-100/90">
+              A bold environmental platform built to lead, guide, and inspire
+              professional impact assessment practice across Uganda.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/application-guide"
+                className="rounded-xl bg-amber-400 px-8 py-4 font-extrabold text-emerald-950 shadow-lg shadow-amber-400/30 transition-all duration-200 hover:scale-105 hover:bg-amber-500"
+              >
+                Apply for Membership
+              </Link>
+              <Link
+                href="/member"
+                className="rounded-xl border border-white/30 px-8 py-4 font-semibold text-white transition-colors duration-200 hover:bg-white/10"
+              >
+                Renew Portal
+              </Link>
+            </div>
+
+            {/* Carousel dots */}
+            <div className="mt-10 flex items-center gap-3">
+              {heroSlides.map((_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  onClick={() => setActiveSlide(index)}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    index === activeSlide ? "w-8 bg-amber-400" : "w-2 bg-white/30 hover:bg-white/50"
+                  }`}
+                  aria-label={`Slide ${index + 1}`}
+                />
+              ))}
             </div>
           </div>
         </div>
@@ -141,9 +193,9 @@ export default function HomePage() {
               <ul className="mt-4 space-y-2">
                 {quickLinks.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} className="block rounded-lg px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-white hover:text-emerald-900">
+                    <Link href={link.href} className="block rounded-lg px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-white hover:text-emerald-900">
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
