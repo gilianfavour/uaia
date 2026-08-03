@@ -25,17 +25,17 @@ const teamMemberRequirements = [
 
 export default function ApplicationGuidePage() {
   return (
-    <main className="min-h-screen bg-[#f8f9f6] text-slate-700">
+    <main className="min-h-screen bg-background text-slate-700 dark:text-slate-300">
       {/* ─── Section A: Branded Header ─── */}
-      <section className="bg-emerald-950 px-8 py-16 text-white sm:py-20 lg:py-24">
+      <section className="bg-brand-green px-8 py-16 text-white sm:py-20 lg:py-24">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-emerald-300">
+          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-white">
             Uganda Association for Impact Assessment
           </p>
           <h1 className="mt-5 text-4xl font-black leading-[0.95] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
             Membership Criteria &amp; Guidelines
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-emerald-100/80">
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/80">
             Before beginning your digital application, review the qualifications and
             documentation required for membership. Ensure you meet the criteria for
             your desired practitioner level.
@@ -47,11 +47,11 @@ export default function ApplicationGuidePage() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid gap-8 lg:grid-cols-2">
           {/* Column 1 — General Member Requirements */}
-          <div className="rounded-2xl border border-slate-100 bg-slate-50 p-8 shadow-sm">
+          <div className="rounded-2xl border border-border bg-surface-secondary p-8 shadow-sm">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-950">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-green">
                 <svg
-                  className="h-5 w-5 text-amber-400"
+                  className="h-5 w-5 text-white"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -63,7 +63,7 @@ export default function ApplicationGuidePage() {
                   <polyline points="22 4 12 14.01 9 11.01" />
                 </svg>
               </div>
-              <h2 className="text-xl font-bold tracking-tight text-emerald-950">
+              <h2 className="text-xl font-bold tracking-tight text-brand-green">
                 General Member Requirements
               </h2>
             </div>
@@ -75,7 +75,7 @@ export default function ApplicationGuidePage() {
               {generalRequirements.map((requirement) => (
                 <li key={requirement} className="flex items-start gap-3">
                   <svg
-                    className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-brand-green"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -85,18 +85,18 @@ export default function ApplicationGuidePage() {
                   >
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
-                  <span className="text-sm leading-6 text-slate-700">{requirement}</span>
+                  <span className="text-sm leading-6 text-slate-700 dark:text-slate-300">{requirement}</span>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Column 2 — NEMA Certified Practitioner Requirements */}
-          <div className="rounded-2xl border border-slate-100 bg-slate-50 p-8 shadow-sm">
+          <div className="rounded-2xl border border-border bg-surface-secondary p-8 shadow-sm">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-950">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-green">
                 <svg
-                  className="h-5 w-5 text-amber-400"
+                  className="h-5 w-5 text-white"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -107,7 +107,7 @@ export default function ApplicationGuidePage() {
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 </svg>
               </div>
-              <h2 className="text-xl font-bold tracking-tight text-emerald-950">
+              <h2 className="text-xl font-bold tracking-tight text-brand-green">
                 NEMA Certified Practitioner
               </h2>
             </div>
@@ -117,15 +117,15 @@ export default function ApplicationGuidePage() {
             </p>
 
             {/* Team Leader */}
-            <div className="mt-6 rounded-xl border border-emerald-100 bg-white p-5">
-              <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-800">
+            <div className="mt-6 rounded-xl border border-brand-green/15 bg-white dark:bg-surface p-5">
+              <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-brand-green">
                 Team Leader
               </h3>
               <ul className="mt-4 space-y-3">
                 {teamLeaderRequirements.map((req) => (
                   <li key={req} className="flex items-start gap-3">
                     <svg
-                      className="mt-0.5 h-5 w-5 shrink-0 text-amber-500"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-brand-green"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -135,22 +135,22 @@ export default function ApplicationGuidePage() {
                     >
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
-                    <span className="text-sm leading-6 text-slate-700">{req}</span>
+                    <span className="text-sm leading-6 text-slate-700 dark:text-slate-300">{req}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
             {/* Team Member */}
-            <div className="mt-4 rounded-xl border border-emerald-100 bg-white p-5">
-              <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-800">
+            <div className="mt-4 rounded-xl border border-brand-green/15 bg-white dark:bg-surface p-5">
+              <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-brand-green">
                 Team Member
               </h3>
               <ul className="mt-4 space-y-3">
                 {teamMemberRequirements.map((req) => (
                   <li key={req} className="flex items-start gap-3">
                     <svg
-                      className="mt-0.5 h-5 w-5 shrink-0 text-amber-500"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-brand-green"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -160,7 +160,7 @@ export default function ApplicationGuidePage() {
                     >
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
-                    <span className="text-sm leading-6 text-slate-700">{req}</span>
+                    <span className="text-sm leading-6 text-slate-700 dark:text-slate-300">{req}</span>
                   </li>
                 ))}
               </ul>
@@ -171,9 +171,9 @@ export default function ApplicationGuidePage() {
 
       {/* ─── Section C: Downloadable Template Widget ─── */}
       <section className="mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-brand-green/15 bg-brand-blue/20 p-6 sm:flex-row sm:items-center">
           <div className="max-w-xl">
-            <h3 className="text-lg font-bold text-emerald-950">
+            <h3 className="text-lg font-bold text-brand-green">
               Download Reference Template
             </h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">
@@ -183,7 +183,7 @@ export default function ApplicationGuidePage() {
           </div>
           <button
             type="button"
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-950 px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-200 hover:bg-emerald-900 hover:shadow-lg active:scale-[0.97]"
+            className="inline-flex items-center gap-2 rounded-xl bg-brand-green px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-200 hover:bg-brand-green/90 hover:shadow-lg active:scale-[0.97]"
           >
             <svg
               className="h-5 w-5"
@@ -205,15 +205,15 @@ export default function ApplicationGuidePage() {
 
       {/* ─── Section D: Ready to Apply? CTA ─── */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="overflow-hidden rounded-[2rem] border border-emerald-900/10 bg-emerald-950 p-8 shadow-[0_30px_100px_rgba(4,34,24,0.12)] sm:p-12 lg:p-16">
+        <div className="overflow-hidden rounded-xl border border-brand-green/10 bg-brand-green p-8 shadow-[0_30px_100px_rgba(15,23,42,0.12)] sm:p-12 lg:p-16">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-emerald-300">
+            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-white">
               Ready to Apply?
             </p>
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Begin your professional membership journey
             </h2>
-            <p className="mt-4 text-base leading-8 text-emerald-100/80">
+            <p className="mt-4 text-base leading-8 text-white/80">
               If you meet the criteria outlined above, proceed to the digital application
               form. The process takes approximately 10 minutes and requires your academic
               documents, referee details, and payment information.
@@ -221,13 +221,13 @@ export default function ApplicationGuidePage() {
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link
                 href="/application"
-                className="inline-block rounded-xl bg-amber-400 px-8 py-4 font-extrabold text-emerald-950 shadow-lg shadow-amber-400/20 transition-all duration-200 hover:scale-105 hover:bg-amber-500"
+                className="inline-block rounded-xl bg-brand-green px-8 py-4 font-extrabold text-white shadow-lg shadow-brand-green/40 transition-all duration-200 hover:scale-105 hover:bg-brand-green/90"
               >
                 Start Your Application
               </Link>
               <Link
                 href="/"
-                className="inline-block rounded-xl border border-white/20 px-8 py-4 font-semibold text-white transition-all duration-200 hover:bg-white/10"
+                className="inline-block rounded-xl border border-white/20 px-8 py-4 font-semibold text-white transition-all duration-200 hover:bg-surface-secondary/10"
               >
                 Return Home
               </Link>

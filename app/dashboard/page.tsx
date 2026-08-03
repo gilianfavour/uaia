@@ -8,8 +8,8 @@ type Role = "Admin" | "Member" | "Board";
 /* ─── Data ─── */
 
 const roleBadge: Record<Role, { label: string; color: string }> = {
-  Member: { label: "Member Profile Hub", color: "bg-emerald-100 text-emerald-900" },
-  Board: { label: "Board Control Panel", color: "bg-amber-100 text-amber-900" },
+  Member: { label: "Member Profile Hub", color: "bg-brand-blue text-slate-900" },
+  Board: { label: "Board Control Panel", color: "bg-brand-blue text-slate-900" },
   Admin: { label: "Admin Control Panel", color: "bg-slate-200 text-slate-900" },
 };
 
@@ -93,25 +93,23 @@ function DashboardInner() {
   };
 
   return (
-    <main className="min-h-screen bg-emerald-950 text-slate-700">
+    <main className="min-h-screen bg-brand-green text-slate-700 dark:text-slate-300">
       <div className="mx-auto flex min-h-screen max-w-7xl flex-col lg:flex-row">
         {/* ─── Sidebar ─── */}
-        <aside className="flex w-full flex-col justify-between border-b border-emerald-800/40 bg-emerald-950 p-6 lg:w-56 lg:border-b-0 lg:border-r lg:border-emerald-800/40">
+        <aside className="flex w-full flex-col justify-between border-b border-white/15 bg-brand-green p-6 lg:w-56 lg:border-b-0 lg:border-r lg:border-white/15">
           <div>
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-400 text-xs font-bold text-emerald-950">
-                U
-              </div>
+              <img src="/logo.png" alt="UIA logo" className="h-9 w-9 rounded-full object-cover" />
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.25em] text-white">
                   UAIA
                 </p>
-                <p className="text-[0.65rem] text-emerald-300/50">Portal</p>
+                <p className="text-[0.65rem] text-white/60">Portal</p>
               </div>
             </div>
 
             <nav className="mt-8 space-y-1 text-sm">
-              <span className="block rounded-lg bg-emerald-800/30 px-3 py-2 text-sm font-semibold text-white">
+              <span className="block rounded-lg bg-white/10 px-3 py-2 text-sm font-semibold text-white">
                 Dashboard
               </span>
             </nav>
@@ -120,21 +118,21 @@ function DashboardInner() {
           <button
             type="button"
             onClick={handleSignOut}
-            className="mt-6 rounded-xl border border-emerald-700/40 px-4 py-2.5 text-center text-xs font-semibold text-emerald-300 transition-colors hover:border-emerald-500 hover:text-white"
+            className="mt-6 rounded-xl border border-white/30 px-4 py-2.5 text-center text-xs font-semibold text-white/80 transition-colors hover:border-white hover:text-white"
           >
             Sign Out
           </button>
         </aside>
 
         {/* ─── Main Content ─── */}
-        <div className="flex-1 bg-[#f8f9f6]">
+        <div className="flex-1 bg-background">
           {/* Top Portal Bar */}
-          <div className="flex flex-col gap-3 border-b border-slate-100 bg-white px-6 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+          <div className="flex flex-col gap-3 border-b border-border bg-white dark:bg-surface px-6 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">
                 Welcome Back
               </p>
-              <h1 className="mt-1 text-xl font-bold tracking-tight text-emerald-950 sm:text-2xl">
+              <h1 className="mt-1 text-xl font-bold tracking-tight text-brand-green sm:text-2xl">
                 Certified Practitioner
               </h1>
             </div>
@@ -153,9 +151,9 @@ function DashboardInner() {
                   {memberWidgets.map((widget) => (
                     <div
                       key={widget.title}
-                      className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
+                      className="rounded-2xl border border-border bg-white dark:bg-surface p-6 shadow-sm"
                     >
-                      <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-800">
+                      <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-brand-green">
                         {widget.title}
                       </h2>
                       <div className="mt-4 space-y-3">
@@ -165,9 +163,9 @@ function DashboardInner() {
                             return (
                               <div
                                 key={label}
-                                className="rounded-xl border border-slate-50 bg-slate-50/60 p-3"
+                                className="rounded-xl border border-border bg-surface-secondary/60 p-3"
                               >
-                                <p className="text-sm font-semibold text-emerald-950">
+                                <p className="text-sm font-semibold text-brand-green">
                                   {label}
                                 </p>
                                 <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
@@ -179,9 +177,9 @@ function DashboardInner() {
                                         <span
                                           className={
                                             v === "Due" || v === "Pending Renewal"
-                                              ? "font-semibold text-amber-600"
+                                              ? "font-semibold text-brand-green"
                                               : v === "Paid" || v === "Active"
-                                                ? "font-semibold text-emerald-600"
+                                                ? "font-semibold text-brand-green"
                                                 : "text-slate-600"
                                           }
                                         >
@@ -197,7 +195,7 @@ function DashboardInner() {
                       {"cta" in widget && widget.cta && (
                         <button
                           type="button"
-                          className="mt-4 w-full rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-bold text-emerald-950 shadow-sm transition-all duration-200 hover:bg-amber-500 active:scale-[0.98]"
+                          className="mt-4 w-full rounded-xl bg-brand-green px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-brand-green/90 active:scale-[0.98]"
                         >
                           Pay Outstanding Dues
                         </button>
@@ -214,18 +212,18 @@ function DashboardInner() {
                   {boardWidgets.map((widget) => (
                     <div
                       key={widget.title}
-                      className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
+                      className="rounded-2xl border border-border bg-white dark:bg-surface p-6 shadow-sm"
                     >
-                      <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-800">
+                      <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-brand-green">
                         {widget.title}
                       </h2>
                       <div className="mt-4 space-y-3">
                         {widget.items.map((item) => (
                           <div
                             key={item.label}
-                            className="rounded-xl border border-slate-50 bg-slate-50/60 p-3"
+                            className="rounded-xl border border-border bg-surface-secondary/60 p-3"
                           >
-                            <p className="text-sm font-semibold text-emerald-950">
+                            <p className="text-sm font-semibold text-brand-green">
                               {item.label}
                             </p>
                             <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
@@ -238,8 +236,8 @@ function DashboardInner() {
                                 <span
                                   className={
                                     item.status === "Published"
-                                      ? "font-semibold text-emerald-600"
-                                      : "font-semibold text-amber-600"
+                                      ? "font-semibold text-brand-green"
+                                      : "font-semibold text-brand-green"
                                   }
                                 >
                                   {item.status}
@@ -261,12 +259,12 @@ function DashboardInner() {
                   {adminWidgets.map((widget) => (
                     <div
                       key={widget.title}
-                      className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
+                      className="rounded-2xl border border-border bg-white dark:bg-surface p-6 shadow-sm"
                     >
-                      <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-800">
+                      <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-brand-green">
                         {widget.title}
                       </h2>
-                      <p className="mt-4 text-3xl font-black tracking-tight text-emerald-950">
+                      <p className="mt-4 text-3xl font-black tracking-tight text-brand-green">
                         {widget.value}
                       </p>
                       <p className="mt-1 text-xs leading-6 text-slate-500">{widget.sub}</p>
@@ -288,8 +286,8 @@ export default function DashboardPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-emerald-950">
-          <div className="flex items-center gap-3 text-emerald-300">
+        <main className="flex min-h-screen items-center justify-center bg-brand-green">
+          <div className="flex items-center gap-3 text-white/80">
             <svg className="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeDasharray="31.4 31.4" strokeLinecap="round" />
             </svg>

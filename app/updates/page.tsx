@@ -1,4 +1,6 @@
-import Link from "next/link";
+"use client";
+
+import { useState } from "react";
 
 type ArticleCategory = "Notice" | "EIA Trend" | "Policy" | "Field Report";
 
@@ -22,7 +24,7 @@ const articles: Article[] = [
     featured: true,
   },
   {
-    title: "EIA Trends 2025 — Community-Led Monitoring Reshapes Field Practice",
+    title: "EIA Trends 2025 \u2014 Community-Led Monitoring Reshapes Field Practice",
     author: "Michael Okello, Senior Policy Advisor",
     date: "28 February 2025",
     excerpt:
@@ -38,7 +40,7 @@ const articles: Article[] = [
     category: "Policy",
   },
   {
-    title: "Field Assessment Report — Wetland Degradation in the Lake Kyoga Basin",
+    title: "Field Assessment Report \u2014 Wetland Degradation in the Lake Kyoga Basin",
     author: "Eng. Robert Ssempijja, Lead Assessor",
     date: "2 February 2025",
     excerpt:
@@ -46,7 +48,7 @@ const articles: Article[] = [
     category: "Field Report",
   },
   {
-    title: "Call for Comment — Draft Guidelines on Cumulative Impact Assessment",
+    title: "Call for Comment \u2014 Draft Guidelines on Cumulative Impact Assessment",
     author: "Secretariat, Standards Committee",
     date: "20 January 2025",
     excerpt:
@@ -54,7 +56,7 @@ const articles: Article[] = [
     category: "Notice",
   },
   {
-    title: "Practitioner Spotlight — Integrating Biodiversity Metrics into Baseline Studies",
+    title: "Practitioner Spotlight \u2014 Integrating Biodiversity Metrics into Baseline Studies",
     author: "Dr. Florence Nabatanzi, Research Lead",
     date: "10 January 2025",
     excerpt:
@@ -64,41 +66,58 @@ const articles: Article[] = [
 ];
 
 const categoryBadgeColors: Record<ArticleCategory, string> = {
-  Notice: "bg-amber-400 text-emerald-950",
-  "EIA Trend": "bg-emerald-100 text-emerald-900",
-  Policy: "bg-slate-200 text-slate-800",
-  "Field Report": "bg-emerald-800 text-white",
+  Notice: "bg-brand-blue text-slate-900",
+  "EIA Trend": "bg-brand-blue text-slate-900 ",
+  Policy: "bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-200",
+  "Field Report": "bg-brand-green text-white",
 };
 
+const categoryGradients: Record<ArticleCategory, string> = {
+  Notice: "from-brand-blue/40 to-brand-green/40",
+  "EIA Trend": "from-brand-green/30 to-brand-blue/40",
+  Policy: "from-brand-green/20 to-brand-green/40",
+  "Field Report": "from-brand-green/40 to-brand-blue/40",
+};
+
+const categoryIcons: Record<ArticleCategory, string> = {
+  Notice: "M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z",
+  "EIA Trend": "M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605",
+  Policy: "M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z",
+  "Field Report": "M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z",
+};
+
+type ViewMode = "grid" | "list";
+
 export default function UpdatesPage() {
+  const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const featured = articles.find((a) => a.featured);
   const remaining = articles.filter((a) => !a.featured);
 
   return (
-    <main className="min-h-screen bg-[#f8f9f6] text-slate-700">
-      {/* ─── Header Canvas ─── */}
-      <section className="bg-emerald-950 px-8 py-16 text-white sm:py-20 lg:py-24">
+    <main className="min-h-screen bg-background text-foreground">
+      {/* ---- Header Canvas ---- */}
+      <section className="bg-brand-green px-6 py-16 text-white sm:px-8 lg:px-10 lg:py-20">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-emerald-300">
+          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-white/80">
             Uganda Association for Impact Assessment
           </p>
           <h1 className="mt-5 text-4xl font-black leading-[0.95] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
             Editorial Feed &amp; Official Notices
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-emerald-100/80">
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/80">
             Director-led insight, field reports, policy updates, and official
             communications from the association&rsquo;s secretariat.
           </p>
         </div>
       </section>
 
-      {/* ─── Asymmetric Layout Feed ─── */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      {/* ---- Feed ---- */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         {/* Featured Post */}
         {featured && (
-          <article className="relative mb-12 overflow-hidden rounded-[2rem] bg-emerald-950 p-8 shadow-[0_20px_80px_rgba(4,34,24,0.12)] sm:p-10 lg:p-12">
-            <div className="absolute right-0 top-0 h-64 w-64 translate-x-16 -translate-y-16 rounded-full bg-emerald-800/30 blur-3xl" />
-            <div className="absolute bottom-0 left-0 h-48 w-48 -translate-x-8 translate-y-8 rounded-full bg-amber-400/10 blur-3xl" />
+          <article className="relative mb-12 overflow-hidden rounded-xl bg-brand-green p-8 shadow-[0_20px_80px_rgba(15,23,42,0.12)] sm:p-10 lg:p-12">
+            <div className="absolute right-0 top-0 h-64 w-64 translate-x-16 -translate-y-16 rounded-full bg-white/10 blur-3xl" />
+            <div className="absolute bottom-0 left-0 h-48 w-48 -translate-x-8 translate-y-8 rounded-full bg-brand-blue/20 blur-3xl" />
             <div className="relative max-w-3xl">
               <span
                 className={`inline-flex rounded-full px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.25em] ${
@@ -110,53 +129,147 @@ export default function UpdatesPage() {
               <h2 className="mt-5 text-3xl font-black leading-[1.05] tracking-tight text-white sm:text-4xl lg:text-5xl">
                 {featured.title}
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-8 text-emerald-100/80">
+              <p className="mt-4 max-w-2xl text-base leading-8 text-white/80">
                 {featured.excerpt}
               </p>
-              <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-emerald-200/70">
-                <span className="font-semibold text-amber-400">{featured.author}</span>
-                <span className="text-emerald-300/50">&middot;</span>
+              <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-white/80">
+                <span className="font-semibold text-white">{featured.author}</span>
+                <span className="text-white/60">&middot;</span>
                 <span>{featured.date}</span>
               </div>
             </div>
           </article>
         )}
 
-        {/* Remaining Articles */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {remaining.map((article) => (
-            <article
-              key={article.title}
-              className="group rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-l-emerald-800 hover:shadow-md border-l-4 border-l-emerald-800"
+        {/* Grid/List View Toggle */}
+        <div className="mb-8 flex items-center justify-between">
+          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-green">
+            {remaining.length} Articles
+          </p>
+          <div className="flex items-center gap-1 rounded-xl border border-border bg-surface p-1 shadow-sm">
+            <button
+              type="button"
+              onClick={() => setViewMode("grid")}
+              className={`rounded-xl px-3 py-2 text-sm font-semibold transition ${
+                viewMode === "grid"
+                  ? "bg-brand-green text-white shadow-sm"
+                  : "text-foreground hover:text-brand-green"
+              }`}
+              aria-label="Grid view"
             >
-              <span
-                className={`inline-flex rounded-full px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.25em] ${
-                  categoryBadgeColors[article.category]
-                }`}
-              >
-                {article.category}
-              </span>
-              <h3 className="mt-4 text-lg font-bold leading-snug tracking-tight text-emerald-950 group-hover:text-emerald-800 transition-colors">
-                {article.title}
-              </h3>
-              <p className="mt-3 text-sm leading-7 text-slate-600 line-clamp-3">
-                {article.excerpt}
-              </p>
-              <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-slate-50 pt-4 text-xs text-slate-500">
-                <span className="font-semibold text-emerald-800">{article.author}</span>
-                <span className="text-slate-300">&middot;</span>
-                <span>{article.date}</span>
-              </div>
-            </article>
-          ))}
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("list")}
+              className={`rounded-xl px-3 py-2 text-sm font-semibold transition ${
+                viewMode === "list"
+                  ? "bg-brand-green text-white shadow-sm"
+                  : "text-foreground hover:text-brand-green"
+              }`}
+              aria-label="List view"
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="8" y1="6" x2="21" y2="6" />
+                <line x1="8" y1="12" x2="21" y2="12" />
+                <line x1="8" y1="18" x2="21" y2="18" />
+                <line x1="3" y1="6" x2="3.01" y2="6" />
+                <line x1="3" y1="12" x2="3.01" y2="12" />
+                <line x1="3" y1="18" x2="3.01" y2="18" />
+              </svg>
+            </button>
+          </div>
         </div>
 
+        {/* Articles */}
+        {viewMode === "grid" ? (
+          /* Grid View */
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {remaining.map((article) => (
+              <article
+                key={article.title}
+                className="group overflow-hidden rounded-xl border border-border bg-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+              >
+                {/* Image placeholder */}
+                <div className={`aspect-video bg-gradient-to-br ${categoryGradients[article.category]} flex items-center justify-center`}>
+                  <svg className="h-10 w-10 text-white/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <path strokeLinecap="round" strokeLinejoin="round" d={categoryIcons[article.category]} />
+                  </svg>
+                </div>
+                <div className="p-5">
+                  <span
+                    className={`inline-flex rounded-full px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.25em] ${
+                      categoryBadgeColors[article.category]
+                    }`}
+                  >
+                    {article.category}
+                  </span>
+                  <h3 className="mt-3 text-base font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-brand-green">
+                    {article.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400 line-clamp-3">
+                    {article.excerpt}
+                  </p>
+                  <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-border pt-3 text-xs text-slate-500">
+                    <span className="font-semibold text-brand-green dark:text-brand-blue">{article.author}</span>
+                    <span className="text-slate-300">&middot;</span>
+                    <span>{article.date}</span>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          /* List View */
+          <div className="space-y-4">
+            {remaining.map((article) => (
+              <article
+                key={article.title}
+                className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:flex-row"
+              >
+                {/* Image placeholder */}
+                <div className={`aspect-video w-full sm:w-56 sm:shrink-0 bg-gradient-to-br ${categoryGradients[article.category]} flex items-center justify-center`}>
+                  <svg className="h-8 w-8 text-white/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <path strokeLinecap="round" strokeLinejoin="round" d={categoryIcons[article.category]} />
+                  </svg>
+                </div>
+                <div className="flex flex-1 flex-col justify-center p-5">
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={`inline-flex rounded-full px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.25em] ${
+                        categoryBadgeColors[article.category]
+                      }`}
+                    >
+                      {article.category}
+                    </span>
+                    <span className="text-xs text-slate-500">{article.date}</span>
+                  </div>
+                  <h3 className="mt-2 text-lg font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-brand-green">
+                    {article.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-7 text-slate-600 dark:text-slate-400 line-clamp-2">
+                    {article.excerpt}
+                  </p>
+                  <p className="mt-2 text-xs font-semibold text-brand-green dark:text-brand-blue">
+                    {article.author}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+
         {/* Bottom CTA */}
-        <div className="mt-14 flex flex-col items-center gap-4 rounded-2xl border border-emerald-100 bg-emerald-50/40 p-8 text-center sm:p-10">
-          <h3 className="text-xl font-bold tracking-tight text-emerald-950">
+        <div className="mt-14 flex flex-col items-center gap-4 rounded-xl border border-border bg-surface-secondary p-8 text-center sm:p-10">
+          <h3 className="text-xl font-bold tracking-tight text-foreground">
             Stay informed with official association communications
           </h3>
-          <p className="max-w-lg text-sm leading-7 text-slate-600">
+          <p className="max-w-lg text-sm leading-7 text-slate-600 dark:text-slate-400">
             Subscribe to receive editorial updates, policy alerts, and field reports
             delivered directly to your inbox.
           </p>
@@ -164,11 +277,11 @@ export default function UpdatesPage() {
             <input
               type="email"
               placeholder="Enter your email address"
-              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-emerald-800 focus:ring-2 focus:ring-emerald-800/20"
+              className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-foreground outline-none transition focus:border-brand-green focus:ring-2 focus:ring-brand-green/30"
             />
             <button
               type="button"
-              className="shrink-0 rounded-xl bg-emerald-950 px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-200 hover:bg-emerald-900 active:scale-[0.97]"
+              className="shrink-0 rounded-xl bg-brand-green px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-200 hover:bg-brand-green/90 active:scale-[0.97]"
             >
               Subscribe
             </button>
