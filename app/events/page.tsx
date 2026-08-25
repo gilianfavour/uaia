@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { getAssetPath } from "@/lib/basePath";
 
 type EventCategory = "Training" | "Campaign" | "Outreach" | "Meeting";
 
@@ -245,7 +246,7 @@ export default function EventsPage() {
             >
               <div className="aspect-[16/9] overflow-hidden bg-slate-100 dark:bg-slate-800">
                 <img
-                  src={event.image}
+                  src={getAssetPath(event.image)}
                   alt={event.title}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getAssetPath } from "@/lib/basePath";
 
 interface BoardMember {
   name: string;
@@ -149,7 +150,7 @@ export default function LeadershipPage() {
               {/* Prominent Large Leader Photo Frame */}
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
                 <img
-                  src={director.image}
+                  src={getAssetPath(director.image)}
                   alt={director.name}
                   className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />

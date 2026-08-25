@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { getAssetPath } from "@/lib/basePath";
 
 type Role = "Admin" | "Member" | "Board";
 
@@ -42,7 +43,7 @@ export default function AuthPage() {
           {/* Top branding */}
           <div className="relative">
             <div className="flex items-center gap-3">
-              <img src="/logo.png" alt="UIA logo" className="h-10 w-10 rounded-full object-cover" />
+              <img src={getAssetPath('/logo.png')} alt="UIA logo" className="h-10 w-10 rounded-full object-cover" />
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.25em] text-white">
                   UAIA

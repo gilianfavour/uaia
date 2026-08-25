@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
+import { getAssetPath } from "@/lib/basePath";
 
 type Role = "Admin" | "Member" | "Board";
 
@@ -99,7 +100,7 @@ function DashboardInner() {
         <aside className="flex w-full flex-col justify-between border-b border-white/15 bg-brand-green p-6 lg:w-56 lg:border-b-0 lg:border-r lg:border-white/15">
           <div>
             <div className="flex items-center gap-3">
-              <img src="/logo.png" alt="UIA logo" className="h-9 w-9 rounded-full object-cover" />
+              <img src={getAssetPath('/logo.png')} alt="UIA logo" className="h-9 w-9 rounded-full object-cover" />
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.25em] text-white">
                   UAIA

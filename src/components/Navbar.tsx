@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { getAssetPath } from "@/lib/basePath";
 import { useTheme } from "@/components/ThemeProvider";
 
 const navItems = [
@@ -24,7 +25,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-8 lg:px-10">
         <Link href="/" className="flex items-center gap-3">
-          <img src="/logo.png" alt="UIA logo" className="h-10 w-10 rounded-full object-cover" />
+          <img src={getAssetPath('/logo.png')} alt="UIA logo" className="h-10 w-10 rounded-full object-cover" />
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-slate-900 dark:text-slate-100">
               UIA

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { getAssetPath } from "@/lib/basePath";
 
 const metrics = [
   { label: "Registered Members Across Uganda", value: "500+" },
@@ -61,7 +62,7 @@ export default function HomePage() {
       <section className="relative min-h-[90vh] flex items-end pb-12 sm:pb-16 lg:pb-20 overflow-hidden">
         {/* Full-Bleed Nature Photography Background */}
         <img
-          src="/hero.png"
+          src={getAssetPath('/hero.png')}
           alt="Ugandan natural landscape background"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />

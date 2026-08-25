@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getAssetPath } from "@/lib/basePath";
 
 type ArticleCategory = "Notice" | "EIA Trend" | "Policy" | "Field Report";
 
@@ -129,7 +130,7 @@ export default function UpdatesPage() {
               </div>
               <div className="relative min-h-64 lg:min-h-auto">
                 <img
-                  src={featured.image}
+                  src={getAssetPath(featured.image)}
                   alt={featured.title}
                   className="h-full w-full object-cover"
                 />
@@ -173,7 +174,7 @@ export default function UpdatesPage() {
               >
                 <div className="aspect-[16/9] overflow-hidden bg-slate-100 dark:bg-slate-800">
                   <img
-                    src={article.image}
+                    src={getAssetPath(article.image)}
                     alt={article.title}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -205,7 +206,7 @@ export default function UpdatesPage() {
               >
                 <div className="aspect-[16/9] w-full sm:w-60 sm:shrink-0 overflow-hidden bg-slate-100 dark:bg-slate-800">
                   <img
-                    src={article.image}
+                    src={getAssetPath(article.image)}
                     alt={article.title}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
