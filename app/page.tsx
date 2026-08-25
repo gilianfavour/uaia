@@ -67,8 +67,8 @@ export default function HomePage() {
         />
 
         {/* Dual Vignette Overlay for Crisp Typography Readability (Light Mode Green Blend, Dark Mode Sleek Obsidian Neutral) */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#144726]/95 via-[#1e6b3b]/75 to-[#1e6b3b]/35 dark:from-neutral-950/95 dark:via-neutral-950/80 dark:to-neutral-950/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-[#144726]/60 to-[#144726]/30 dark:via-neutral-950/60 dark:to-neutral-950/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#3eae58]/95 via-[#3eae58]/75 to-[#3eae58]/35 dark:from-neutral-950/95 dark:via-neutral-950/80 dark:to-neutral-950/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-[#3eae58]/60 to-[#3eae58]/30 dark:via-neutral-950/60 dark:to-neutral-950/30" />
 
         {/* Hero Main Grid Container */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -186,19 +186,19 @@ export default function HomePage() {
       {/* ─── Metrics Banner Section ─── */}
       <section
         className="bg-brand-green dark:bg-slate-900 py-14 text-white shadow-inner"
-        style={{ backgroundColor: '#1b5e35', color: '#ffffff' }}
+        style={{ backgroundColor: '#3eae58', color: '#ffffff' }}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-xs font-extrabold uppercase tracking-[0.35em]" style={{ color: '#a7f3d0' }}>
+              <p className="text-xs font-extrabold uppercase tracking-[0.35em]" style={{ color: '#d1fae5' }}>
                 National Reach &amp; Impact
               </p>
               <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl" style={{ color: '#ffffff' }}>
                 Advancing standards, ethical practice, and environmental governance.
               </h2>
             </div>
-            <p className="max-w-xl text-sm font-medium leading-6" style={{ color: '#f8fafc' }}>
+            <p className="max-w-xl text-sm font-medium leading-6" style={{ color: '#ffffff' }}>
               Connecting lead experts, associate assessors, and regulators across all regions of Uganda.
             </p>
           </div>
@@ -208,9 +208,9 @@ export default function HomePage() {
               <div
                 key={metric.label}
                 className="rounded-xl border border-white/30 p-6 shadow-md backdrop-blur transition-all"
-                style={{ backgroundColor: 'rgba(0, 0, 0, 0.25)', color: '#ffffff' }}
+                style={{ backgroundColor: 'rgba(0, 0, 0, 0.15)', color: '#ffffff' }}
               >
-                <p className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: '#a7f3d0' }}>
+                <p className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: '#d1fae5' }}>
                   Registration Metric
                 </p>
                 <p className="mt-2 text-4xl font-black" style={{ color: '#ffffff' }}>
@@ -285,10 +285,10 @@ export default function HomePage() {
 
             <div
               className="rounded-xl p-6 text-white shadow-md flex flex-col justify-between"
-              style={{ backgroundColor: '#1b5e35', color: '#ffffff' }}
+              style={{ backgroundColor: '#3eae58', color: '#ffffff' }}
             >
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.3em]" style={{ color: '#a7f3d0' }}>
+                <p className="text-xs font-extrabold uppercase tracking-[0.3em]" style={{ color: '#d1fae5' }}>
                   Membership Assistance
                 </p>
                 <h3 className="mt-2 text-xl font-extrabold" style={{ color: '#ffffff' }}>
@@ -302,7 +302,7 @@ export default function HomePage() {
                 <a
                   href="tel:0312106678"
                   className="inline-flex rounded-full bg-white px-6 py-2.5 text-xs font-extrabold shadow-md transition hover:scale-105"
-                  style={{ backgroundColor: '#ffffff', color: '#1b5e35' }}
+                  style={{ backgroundColor: '#ffffff', color: '#3eae58' }}
                 >
                   Call Support: 031 2106678
                 </a>
