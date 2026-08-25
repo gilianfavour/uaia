@@ -6,7 +6,9 @@ if (isGithubActions) {
   repo = process.env.GITHUB_REPOSITORY?.replace(/.*?\//, "") || "";
 }
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || (repo ? `/${repo}` : "");
+// Default repo subpath for GitHub Pages: /uaia
+const defaultRepoPath = repo ? `/${repo}` : "/uaia";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? (process.env.NODE_ENV === "production" ? defaultRepoPath : "");
 
 const nextConfig: NextConfig = {
   output: "export",
