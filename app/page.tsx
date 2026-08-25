@@ -1,219 +1,312 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 
 const metrics = [
-  { label: "Registered Members", value: "800+" },
-  { label: "Certified Practitioners", value: "240" },
-  { label: "Active Leaders", value: "36" },
+  { label: "Registered Members Across Uganda", value: "500+" },
+  { label: "NEMA Certified Lead Practitioners", value: "240" },
+  { label: "Active Regional Assessment Leaders", value: "36" },
 ];
 
 const updates = [
   {
     title: "Environmental review standards in focus",
-    description: "Directors are shaping clearer, faster frameworks for practical and accountable assessment work.",
+    description: "Board directors are shaping clearer, faster frameworks for practical and accountable assessment work.",
     tag: "Field Review",
+    href: "/updates",
   },
   {
     title: "Community-led monitoring continues to expand",
     description: "New guidance is strengthening local stewardship, transparency, and more trusted field partnerships.",
     tag: "Community",
+    href: "/updates",
   },
   {
     title: "Regional collaboration deepens across Uganda",
     description: "Upcoming forums are widening professional exchange and reinforcing credible practice nationwide.",
     tag: "Regional",
+    href: "/events",
   },
 ];
 
 const quickLinks = [
-  { label: "Membership Application", href: "/application" },
-  { label: "Renew Portal", href: "/member" },
-  { label: "Leadership", href: "/leadership" },
-  { label: "Events", href: "/events" },
+  { label: "Membership Register", href: "/members" },
+  { label: "Application Guide", href: "/application-guide" },
+  { label: "Apply for Membership", href: "/application" },
+  { label: "Leadership & Governance", href: "/leadership" },
+  { label: "Events & Trainings", href: "/events" },
+];
+
+const ugandaDistricts = [
+  'All Districts',
+  'Kampala',
+  'Wakiso',
+  'Mukono',
+  'Jinja',
+  'Gulu',
+  'Mbarara',
+  'Arua',
+  'Fort Portal',
+  'Mbale',
 ];
 
 export default function HomePage() {
+  const [selectedSpec, setSelectedSpec] = useState('All');
+  const [selectedDistrict, setSelectedDistrict] = useState('All Districts');
+
   return (
-    <main className="min-h-screen bg-background text-slate-700 dark:text-slate-300">
-      {/* ─── Hero ─── */}
-      <section className="relative flex min-h-[90vh] items-center overflow-hidden">
-        {/* Background photo */}
+    <main className="min-h-screen bg-background text-foreground overflow-hidden">
+      {/* ─── Dribbble-Inspired Full-Bleed Hero Section ─── */}
+      <section className="relative min-h-[90vh] flex items-end pb-12 sm:pb-16 lg:pb-20 overflow-hidden">
+        {/* Full-Bleed Nature Photography Background */}
         <img
           src="/hero.png"
-          alt="Uganda landscape with impact assessment field work"
-          className="absolute inset-0 h-full w-full object-cover"
+          alt="Ugandan natural landscape background"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
 
-        {/* Brand overlay for readability */}
-        <div className="absolute inset-0 bg-gradient-to-br from-brand-green/80 via-brand-green/60 to-brand-green/30" />
+        {/* Dual Vignette Overlay for Crisp Typography Readability (Light Mode Green Blend, Dark Mode Sleek Obsidian Neutral) */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#144726]/95 via-[#1e6b3b]/75 to-[#1e6b3b]/35 dark:from-neutral-950/95 dark:via-neutral-950/80 dark:to-neutral-950/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-[#144726]/60 to-[#144726]/30 dark:via-neutral-950/60 dark:to-neutral-950/30" />
 
-        {/* Geometric overlays */}
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-20 -top-20 h-80 w-80 rounded-full border border-brand-green/20 blur-sm" />
-          <div className="absolute -bottom-16 -right-16 h-96 w-96 rounded-full border border-brand-blue/10 blur-sm" />
-          <div className="absolute left-1/3 top-1/4 h-0.5 w-32 rotate-45 bg-brand-green/20" />
-          <div className="absolute bottom-1/3 right-1/4 h-0.5 w-24 -rotate-12 bg-brand-blue/20" />
-        </div>
-
-        {/* Gradient fade at bottom */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-brand-green to-transparent" />
-
-        {/* Content card — sits on top of the photo */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="max-w-3xl motion-reveal rounded-xl border border-brand-green/30 bg-brand-green/90 p-8 shadow-[0_30px_100px_rgba(4,34,24,0.35)] backdrop-blur-lg sm:p-10 lg:p-12">
-            <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-white/90">
-              <span className="flex h-2 w-2 rounded-full bg-white" />
-              Environmental Impact Assessment
-            </div>
-
-            <h1 className="mt-8 text-5xl font-black leading-[0.95] tracking-[-0.03em] text-white sm:text-6xl lg:text-7xl">
-              Uganda Association
-              <br />
-              <span className="text-white/80">for Impact Assessment</span>
-            </h1>
-
-            <p className="mt-6 max-w-xl text-lg leading-8 text-white/90">
-              A bold environmental platform built to lead, guide, and inspire
-              professional impact assessment practice across Uganda.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                href="/application-guide"
-                className="rounded-xl bg-white px-8 py-4 font-extrabold text-brand-green shadow-lg shadow-brand-green/40 transition-all duration-200 hover:scale-105 hover:bg-white/90"
-              >
-                Apply for Membership
-              </Link>
-              <Link
-                href="/member"
-                className="rounded-xl border border-white/30 px-8 py-4 font-semibold text-white transition-colors duration-200 hover:bg-surface-secondary/10"
-              >
-                Renew Portal
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto w-full py-16 sm:py-20 lg:py-24">
-        <div className="w-full bg-brand-green py-16 text-white sm:py-20 lg:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-              <div className="max-w-2xl">
-                <p className="text-sm font-semibold uppercase tracking-[0.35em] text-white/70">
-                  Live Environmental Status
-                </p>
-                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                  A deep green canvas for the association’s momentum and reach.
-                </h2>
+        {/* Hero Main Grid Container */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-end gap-10 lg:grid-cols-12">
+            
+            {/* Left-Side Massive Typography & Description (7 cols) */}
+            <div className="space-y-6 lg:col-span-7">
+              {/* Pill Badge */}
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-bold text-white backdrop-blur">
+                <span className="h-2 w-2 rounded-full bg-brand-green animate-pulse" />
+                Uganda Association for Impact Assessment
               </div>
-              <p className="max-w-xl text-base leading-8 text-white/80">
-                The network continues to grow through stronger standards, stronger leadership, and stronger public confidence.
+
+              {/* Massive Dribbble-Style Headline */}
+              <h1 className="text-5xl font-black leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl">
+                Advancing
+                <br />
+                <span className="text-white">Uganda&rsquo;s Impact</span>
+                <br />
+                Assessment
+              </h1>
+
+              {/* Description Paragraph */}
+              <p className="max-w-xl text-base leading-7 text-white/90">
+                The national professional body guiding, advancing, and regulating environmental impact assessment and audit practice across Uganda.
               </p>
+
+              {/* Rating / Stat Badge */}
+              <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-white pt-2">
+                <div className="flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-4 py-2 backdrop-blur">
+                  <span className="text-amber-400 text-sm">★ 4.9</span>
+                  <span>500+ Registered Members</span>
+                </div>
+                <span className="text-white/80">from 240+ NEMA Lead Experts</span>
+              </div>
             </div>
 
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
-              {metrics.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="motion-reveal-delay-2 motion-hover rounded-xl border border-white/10 bg-white/[0.04] p-8 transition-all duration-300 hover:border-brand-blue/30 hover:bg-surface-secondary/[0.06]"
-                >
-                  <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/60">Status</p>
-                  <p className="mt-4 text-4xl font-black tracking-tight text-white">{metric.value}</p>
-                  <p className="mt-3 text-sm leading-6 text-white/80">{metric.label}</p>
+            {/* Right-Side Floating Glassmorphic Search / Application Card (5 cols) */}
+            <div className="lg:col-span-5 flex justify-end">
+              <div className="w-full max-w-md overflow-hidden rounded-2xl border border-white/20 bg-neutral-950/85 p-6 shadow-2xl backdrop-blur-xl text-white">
+                <div className="flex items-center justify-between border-b border-white/15 pb-4">
+                  <div>
+                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">Interactive Portal</span>
+                    <h2 className="text-lg font-bold text-white">Find Certified Practitioner</h2>
+                  </div>
+                  <span className="rounded-full bg-brand-green px-3 py-1 text-[10px] font-bold text-white">
+                    NEMA Live
+                  </span>
                 </div>
-              ))}
+
+                <div className="mt-5 space-y-4 text-xs">
+                  {/* Specialization Filter */}
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                      Specialization Type
+                    </label>
+                    <select
+                      value={selectedSpec}
+                      onChange={(e) => setSelectedSpec(e.target.value)}
+                      className="w-full rounded-xl border border-white/20 bg-white/10 p-3 text-xs text-white outline-none focus:border-brand-blue backdrop-blur"
+                    >
+                      <option value="All" className="bg-slate-900 text-white">All Specializations (EIA &amp; EA)</option>
+                      <option value="EIA" className="bg-slate-900 text-white">EIA (Environmental Impact Assessment)</option>
+                      <option value="EA" className="bg-slate-900 text-white">EA (Environmental Audit)</option>
+                    </select>
+                  </div>
+
+                  {/* District Filter */}
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                      Primary District / Location
+                    </label>
+                    <select
+                      value={selectedDistrict}
+                      onChange={(e) => setSelectedDistrict(e.target.value)}
+                      className="w-full rounded-xl border border-white/20 bg-white/10 p-3 text-xs text-white outline-none focus:border-brand-blue backdrop-blur"
+                    >
+                      {ugandaDistricts.map((d) => (
+                        <option key={d} value={d} className="bg-slate-900 text-white">{d}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="pt-3 space-y-2.5">
+                    <Link
+                      href="/members"
+                      className="flex w-full items-center justify-center rounded-full bg-brand-green py-3.5 text-xs font-extrabold text-white shadow-md transition hover:scale-[1.02] hover:bg-brand-green/90"
+                    >
+                      Search Practitioner Register →
+                    </Link>
+
+                    <Link
+                      href="/application"
+                      className="flex w-full items-center justify-center rounded-full border border-white/20 bg-white/10 py-3 text-xs font-bold text-white transition hover:bg-white/20 backdrop-blur"
+                    >
+                      Apply for Membership
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="mt-5 border-t border-white/15 pt-3 text-[11px] text-white/70 flex items-center justify-between">
+                  <span>Verified 2025 Database</span>
+                  <Link href="/application-guide" className="font-bold text-emerald-400 hover:underline">
+                    Guide &amp; Rules →
+                  </Link>
+                </div>
+              </div>
             </div>
+
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl py-16 sm:py-20 lg:py-24">
-        <div className="rounded-xl border border-brand-green/10 bg-white dark:bg-surface p-8 shadow-[0_20px_80px_rgba(15,23,42,0.04)] sm:p-10 lg:p-12">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+      {/* ─── Metrics Banner Section ─── */}
+      <section
+        className="bg-brand-green dark:bg-slate-900 py-14 text-white shadow-inner"
+        style={{ backgroundColor: '#1b5e35', color: '#ffffff' }}
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-brand-green">
-                Trending Environmental Issues
+              <p className="text-xs font-extrabold uppercase tracking-[0.35em]" style={{ color: '#a7f3d0' }}>
+                National Reach &amp; Impact
               </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-brand-green sm:text-4xl">
-                Director-led insight, shaped for clarity and public confidence.
+              <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl" style={{ color: '#ffffff' }}>
+                Advancing standards, ethical practice, and environmental governance.
               </h2>
             </div>
-
-            <div className="w-full max-w-sm rounded-xl border border-brand-green/15 bg-brand-blue/20 p-6">
-              <h3 className="text-lg font-semibold text-brand-green">Quick Links</h3>
-              <ul className="mt-4 space-y-2">
-                {quickLinks.map((link) => (
-                  <li key={link.label}>
-                    <Link href={link.href} className="block rounded-lg px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-surface-secondary hover:text-brand-green">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <p className="max-w-xl text-sm font-medium leading-6" style={{ color: '#f8fafc' }}>
+              Connecting lead experts, associate assessors, and regulators across all regions of Uganda.
+            </p>
           </div>
 
-          <div className="mt-10 grid gap-5 lg:grid-cols-[1.15fr_0.85fr_0.85fr]">
-            <article className="motion-reveal motion-hover rounded-xl border-l-4 border-brand-green bg-surface-secondary p-8 shadow-sm">
-              <span className="inline-flex rounded-full bg-brand-blue px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-slate-900">
-                {updates[0].tag}
-              </span>
-              <h3 className="mt-5 text-2xl font-semibold tracking-tight text-brand-green">
-                {updates[0].title}
-              </h3>
-              <p className="mt-3 max-w-2xl text-base leading-8 text-slate-600">
-                {updates[0].description}
-              </p>
-            </article>
-
-            {updates.slice(1).map((item) => (
-              <article key={item.title} className="motion-reveal-delay-2 motion-hover rounded-xl border border-border bg-white dark:bg-surface p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                <span className="inline-flex rounded-full bg-brand-blue px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-slate-900">
-                  {item.tag}
-                </span>
-                <h3 className="mt-5 text-xl font-semibold tracking-tight text-brand-green">{item.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600">{item.description}</p>
-              </article>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {metrics.map((metric) => (
+              <div
+                key={metric.label}
+                className="rounded-xl border border-white/30 p-6 shadow-md backdrop-blur transition-all"
+                style={{ backgroundColor: 'rgba(0, 0, 0, 0.25)', color: '#ffffff' }}
+              >
+                <p className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: '#a7f3d0' }}>
+                  Registration Metric
+                </p>
+                <p className="mt-2 text-4xl font-black" style={{ color: '#ffffff' }}>
+                  {metric.value}
+                </p>
+                <p className="mt-2 text-xs font-bold" style={{ color: '#ffffff' }}>
+                  {metric.label}
+                </p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl py-16 sm:py-20 lg:py-24">
-        <div className="rounded-xl border border-brand-green/10 bg-surface-secondary p-8 shadow-[0_20px_80px_rgba(15,23,42,0.04)] sm:p-10 lg:p-12">
+      {/* ─── Trending Issues & Quick Links ─── */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
+          <div>
+            <span className="rounded-full bg-brand-green/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-green dark:bg-brand-green/30 dark:text-white">
+              Directorate Insights
+            </span>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground">
+              Trending Environmental &amp; Policy Issues
+            </h2>
+
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+              {updates.map((item) => (
+                <article key={item.title} className="rounded-xl border border-border bg-surface p-6 shadow-sm transition hover:shadow-md">
+                  <span className="rounded-full bg-brand-blue/20 px-3 py-1 text-[11px] font-bold text-brand-blue">
+                    {item.tag}
+                  </span>
+                  <h3 className="mt-3 text-lg font-bold text-foreground hover:text-brand-green transition">
+                    <Link href={item.href}>{item.title}</Link>
+                  </h3>
+                  <p className="mt-2 text-xs leading-6 text-slate-600 dark:text-slate-400">{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <aside className="rounded-xl border border-border bg-surface-secondary p-6 shadow-sm h-fit">
+            <h3 className="text-base font-bold text-foreground">Quick Access Portal</h3>
+            <ul className="mt-4 space-y-2 text-xs">
+              {quickLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="block rounded-lg bg-surface p-3 font-semibold text-foreground transition hover:bg-brand-green hover:text-white"
+                  >
+                    {link.label} →
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      {/* ─── Office Contact ─── */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="rounded-xl border border-border bg-surface p-8 shadow-sm">
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="motion-reveal motion-hover rounded-xl border border-brand-green/10 bg-white dark:bg-surface p-8 shadow-sm">
-              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-brand-green">
-                Office Contact
-              </p>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-brand-green sm:text-4xl">
-                Visit our official office for guidance, support, and member services.
-              </h2>
-              <div className="mt-6 rounded-xl border border-border bg-brand-blue/20 p-6">
-                <p className="text-base leading-8 text-slate-700 dark:text-slate-300">
-                  Uganda House, 5th Floor - Room 5.4, Plot 8-10 Kampala
-                </p>
-                <p className="mt-3 text-base leading-8 text-slate-700 dark:text-slate-300">
-                  3rd Floor, Office No: 34, Kampala
-                </p>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-brand-green">Secretariat Office</p>
+              <h2 className="mt-2 text-2xl font-bold text-foreground">Visit or Contact the Office</h2>
+              <div className="mt-4 rounded-xl bg-surface-secondary p-5 text-xs leading-6 text-foreground space-y-2">
+                <p className="font-bold">Uganda Association for Impact Assessment</p>
+                <p>Uganda House, 5th Floor - Room 5.4, Plot 8-10 Kampala</p>
+                <p>Telephone: 031 2106678</p>
               </div>
             </div>
 
-            <div className="motion-reveal-delay-1 motion-hover rounded-xl border border-brand-blue/30 bg-brand-green p-8 text-white shadow-sm">
-              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-white/70">
-                Direct Call
-              </p>
-              <a
-                href="tel:0312106678"
-                className="mt-5 inline-flex rounded-full bg-white px-5 py-3 text-lg font-extrabold text-brand-green shadow-md transition-all duration-200 hover:scale-105 hover:bg-white/90"
-              >
-                Phone: 031 2106678
-              </a>
-              <p className="mt-6 text-base leading-8 text-white/80">
-                Reach out for formal guidance, office support, or member coordination across the professional network.
-              </p>
+            <div
+              className="rounded-xl p-6 text-white shadow-md flex flex-col justify-between"
+              style={{ backgroundColor: '#1b5e35', color: '#ffffff' }}
+            >
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-[0.3em]" style={{ color: '#a7f3d0' }}>
+                  Membership Assistance
+                </p>
+                <h3 className="mt-2 text-xl font-extrabold" style={{ color: '#ffffff' }}>
+                  Need help with your application?
+                </h3>
+                <p className="mt-2 text-xs leading-6 font-semibold" style={{ color: '#ffffff' }}>
+                  Our team is available Monday through Friday during business hours to assist prospective and current members.
+                </p>
+              </div>
+              <div className="mt-6">
+                <a
+                  href="tel:0312106678"
+                  className="inline-flex rounded-full bg-white px-6 py-2.5 text-xs font-extrabold shadow-md transition hover:scale-105"
+                  style={{ backgroundColor: '#ffffff', color: '#1b5e35' }}
+                >
+                  Call Support: 031 2106678
+                </a>
+              </div>
             </div>
           </div>
         </div>
