@@ -4,7 +4,20 @@ export function getAssetPath(path: string): string {
   if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('data:')) {
     return path;
   }
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
-  const cleanPath = path.startsWith('/') ? path : `/${path}`;
-  return `${basePath}${cleanPath}`;
+
+  const cleanPath = path.startsWith('/') ? path.substring(1) : path;
+
+  // 1. Explicit env var override if set
+  if (process.env.NEXT_PUBLIC_BASE_PATH !== undefined) {
+    const bp = process.env.NEXT_PUBLIC_BASE_PATH;
+    return bp ? `${bp}/${cleanPath}` : `/${cleanPath}`;
+  }
+
+  // 2. Production build fallback for GitHub Pages repository /uaia
+  if (process.env.NODE_ENV === 'production') {
+    return `/uaia/${cleanPath}`;
+  }
+
+  // 3. Local dev fallback
+  return `/${cleanPath}`;
 }
