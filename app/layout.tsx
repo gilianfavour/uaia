@@ -9,7 +9,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Uganda Association for Impact Assessment",
   description: "A premium static prototype for public and member-facing impact assessment experiences.",
-  icons: { icon: "/logo.png" },
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
