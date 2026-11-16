@@ -177,7 +177,13 @@ export default function ApplicationRoutePage() {
       setSavingText('');
       setSavedBadge(true);
       setTimeout(() => setSavedBadge(false), 2000);
-      setCurrentStep((prev) => Math.min(prev + 1, steps.length - 1));
+      setCurrentStep((prev) => {
+        const nextStep = Math.min(prev + 1, steps.length - 1);
+        if (nextStep === 5 && !mobileMoneyPhone && phone) {
+          setMobileMoneyPhone(phone);
+        }
+        return nextStep;
+      });
       window.scrollTo({ top: 120, behavior: 'smooth' });
     }, 350);
   };
@@ -231,6 +237,16 @@ export default function ApplicationRoutePage() {
     setProjects((prev) => prev.map((p) => (p.id === id ? { ...p, [field]: value } : p)));
   };
 
+  const removeQualification = (id: number) => {
+    if (qualifications.length <= 1) return;
+    setQualifications((prev) => prev.filter((q) => q.id !== id));
+  };
+
+  const removeProject = (id: number) => {
+    if (projects.length <= 1) return;
+    setProjects((prev) => prev.filter((p) => p.id !== id));
+  };
+
   const updateReferee = (id: number, field: keyof Referee, value: string) => {
     setReferees((prev) => prev.map((r) => (r.id === id ? { ...r, [field]: value } : r)));
   };
@@ -252,7 +268,7 @@ export default function ApplicationRoutePage() {
           </div>
 
           <div className="space-y-6 p-8 sm:p-10">
-            <div className="rounded-xl border border-brand-green/20 bg-brand-blue/10 p-6 dark:bg-brand-green/20">
+            <div className="rounded-xl border border-brand-green/20 bg-brand-sky-light/20 p-6 dark:bg-brand-green/20">
               <h2 className="text-sm font-semibold uppercase tracking-[0.25em] text-brand-green dark:text-white">What happens next?</h2>
               <ul className="mt-4 space-y-4 text-sm leading-7 text-foreground">
                 <li className="flex items-start gap-3">
@@ -464,7 +480,7 @@ export default function ApplicationRoutePage() {
                         {qual.awardName || `Qualification #${index + 1}`}
                       </span>
                       {qual.degree && (
-                        <span className="rounded-full bg-brand-blue/30 px-2.5 py-0.5 text-xs text-slate-900">
+                        <span className="rounded-full bg-brand-sky-light px-2.5 py-0.5 text-xs text-brand-sky">
                           {qual.degree}
                         </span>
                       )}
@@ -650,7 +666,7 @@ export default function ApplicationRoutePage() {
                       </span>
                       <span>{proj.name || `Project #${index + 1}`}</span>
                       {proj.completionYear && (
-                        <span className="rounded-full bg-brand-blue/30 px-2.5 py-0.5 text-xs text-slate-900">
+                        <span className="rounded-full bg-brand-sky-light px-2.5 py-0.5 text-xs text-brand-sky">
                           {proj.completionYear}
                         </span>
                       )}
@@ -867,7 +883,7 @@ export default function ApplicationRoutePage() {
                     </div>
                     <span className="text-sm font-bold text-foreground">Mobile Money</span>
                   </div>
-                  <span className="rounded-full bg-brand-blue/30 px-3 py-1 text-xs font-semibold text-slate-900">
+                  <span className="rounded-full bg-brand-sky-light px-3 py-1 text-xs font-semibold text-brand-sky">
                     {paymentMethod === 'Mobile Money' ? 'Selected ✓' : 'Instant'}
                   </span>
                 </div>
@@ -900,7 +916,7 @@ export default function ApplicationRoutePage() {
                     </div>
                     <span className="text-sm font-bold text-foreground">Credit / Debit Card</span>
                   </div>
-                  <span className="rounded-full bg-brand-blue/30 px-3 py-1 text-xs font-semibold text-slate-900">
+                  <span className="rounded-full bg-brand-sky-light px-3 py-1 text-xs font-semibold text-brand-sky">
                     {paymentMethod === 'Card Checkout' ? 'Selected ✓' : 'Secure'}
                   </span>
                 </div>

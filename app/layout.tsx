@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ThemeProvider from "@/components/ThemeProvider";
+import PageTransition from "@/components/PageTransition";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,7 +19,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ThemeProvider>
           <div className="min-h-screen bg-background">
             <Navbar />
-            <main className="min-h-screen bg-background">{children}</main>
+            <PageTransition>
+              <main className="min-h-screen bg-background">{children}</main>
+            </PageTransition>
             <Footer />
           </div>
         </ThemeProvider>

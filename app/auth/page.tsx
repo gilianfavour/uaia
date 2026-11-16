@@ -36,9 +36,9 @@ export default function AuthPage() {
         <div className="relative flex flex-col justify-between overflow-hidden bg-brand-green p-10 text-white sm:p-12 lg:p-14">
           {/* Geometric background shapes */}
           <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-green/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-20 -left-8 h-56 w-56 rounded-full bg-brand-blue/10 blur-3xl" />
-          <div className="pointer-events-none absolute right-8 top-1/3 h-32 w-32 rounded-full border border-brand-blue/20" />
-          <div className="pointer-events-none absolute bottom-1/4 left-1/3 h-24 w-24 rounded-full border border-brand-blue/20" />
+          <div className="pointer-events-none absolute -bottom-20 -left-8 h-56 w-56 rounded-full bg-brand-sky/10 blur-3xl" />
+          <div className="pointer-events-none absolute right-8 top-1/3 h-32 w-32 rounded-full border border-brand-sky/20" />
+          <div className="pointer-events-none absolute bottom-1/4 left-1/3 h-24 w-24 rounded-full border border-brand-sky/20" />
 
           {/* Top branding */}
           <div className="relative">
@@ -141,7 +141,7 @@ export default function AuthPage() {
                     className={`rounded-xl border px-3 py-3 text-center text-sm font-semibold transition-all duration-200 ${
                       isActive
                         ? "border-brand-green bg-brand-green text-white shadow-sm"
-                        : "border-border bg-white dark:bg-transparent text-slate-600 hover:border-brand-blue hover:text-brand-green"
+                        : "border-border bg-white dark:bg-transparent text-slate-600 hover:border-brand-sky hover:text-brand-green"
                     }`}
                   >
                     <span className="block text-xs">{roleIcons[role]}</span>

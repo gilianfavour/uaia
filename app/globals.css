@@ -3,30 +3,52 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8f9fa;
+  /* ── Backgrounds & surfaces ── */
+  --background: #f7f9fb; /* cool-tinted off-white — airy, not flat grey */
   --foreground: #111827;
-  --brand-green: #3eae58;
-  --brand-blue: #1d8cc8;
-  --brand-blue-light: #e3f4fd;
+  --surface: #ffffff;
+  --surface-secondary: #eef4f8; /* sky-tinted panel background */
+  --border: #dde6ed;
+
+  /* ── Brand green — brighter, matches logo border ── */
+  --brand-green: #2a7a3b;
+  --brand-green-light: #e6f4ea; /* very pale mint for subtle pills/chips */
+
+  /* ── Brand sky — extracted from the logo oval fill ── */
+  --brand-sky: #5bacd4; /* mid-sky blue for icons, text accents */
+  --brand-sky-light: #cce9f7; /* pale sky for badge backgrounds */
+
+  /* ── Legacy alias kept for any stray references ── */
+  --brand-blue: #5bacd4;
+  --brand-blue-light: #cce9f7;
+
+  /* ── Neutrals ── */
   --slate-900: #0f172a;
   --slate-800: #1e293b;
-  --slate-700: #1e293b;
-  --slate-600: #334155;
-  --slate-500: #475569;
-  --slate-400: #64748b;
-  --slate-300: #94a3b8;
-  --surface: #ffffff;
-  --border: #e2e8f0;
-  --surface-secondary: #f1f5f9;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
   --radius-card: 0.75rem;
 }
 
 html.dark {
-  --background: #090d16;
+  --background: #09101a;
   --foreground: #f3f4f6;
-  --brand-green: #3eae58;
-  --brand-blue: #38b6ff;
-  --brand-blue-light: #16243b;
+  --surface: #111c27;
+  --surface-secondary: #152030;
+  --border: #1f3045;
+
+  --brand-green: #33915f;
+  --brand-green-light: #0f2a1a;
+
+  --brand-sky: #55b8e8;
+  --brand-sky-light: #0e2a3a;
+
+  --brand-blue: #55b8e8;
+  --brand-blue-light: #0e2a3a;
+
   --slate-900: #f3f4f6;
   --slate-800: #f1f5f9;
   --slate-700: #e2e8f0;
@@ -34,15 +56,16 @@ html.dark {
   --slate-500: #cbd5e1;
   --slate-400: #94a3b8;
   --slate-300: #cbd5e1;
-  --surface: #111827;
-  --border: #233048;
-  --surface-secondary: #1a2336;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-brand-green: var(--brand-green);
+  --color-brand-green-light: var(--brand-green-light);
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-sky-light: var(--brand-sky-light);
+  /* legacy aliases */
   --color-brand-blue: var(--brand-blue);
   --color-brand-blue-light: var(--brand-blue-light);
   --color-slate-900: var(--slate-900);
@@ -73,11 +96,14 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 ::selection {
-  background: var(--brand-blue);
+  background: var(--brand-sky);
   color: var(--slate-900);
 }
 
@@ -114,6 +140,61 @@ body {
   }
 }
 
+@keyframes shimmer {
+  0% {
+    background-position: -600px 0;
+  }
+  100% {
+    background-position: 600px 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bar-enter {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ─── Skeleton shimmer pulse ─── */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface-secondary) 25%,
+    var(--border) 50%,
+    var(--surface-secondary) 75%
+  );
+  background-size: 1200px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+/* ─── Page transition wrapper ─── */
+.page-transition {
+  animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ─── Top loading progress bar ─── */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--brand-green);
+  transform-origin: left;
+  animation: bar-enter 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+  z-index: 9999;
+  box-shadow: 0 0 10px var(--brand-green);
+}
+
 .motion-reveal {
   animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -131,7 +212,10 @@ body {
 }
 
 .motion-hover {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .motion-hover:hover {
@@ -144,7 +228,10 @@ body {
   .motion-reveal-delay-1,
   .motion-reveal-delay-2,
   .motion-float,
-  .motion-hover {
+  .motion-hover,
+  .skeleton-shimmer,
+  .page-transition,
+  .progress-bar {
     animation: none;
     transition: none;
   }

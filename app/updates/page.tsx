@@ -74,8 +74,8 @@ const articles: Article[] = [
 ];
 
 const categoryBadgeColors: Record<ArticleCategory, string> = {
-  Notice: "bg-brand-blue text-slate-900",
-  "EIA Trend": "bg-brand-blue text-slate-900",
+  Notice: "bg-brand-sky-light text-brand-sky",
+  "EIA Trend": "bg-brand-sky-light text-brand-sky",
   Policy: "bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200",
   "Field Report": "bg-brand-green text-white",
 };
@@ -90,14 +90,14 @@ export default function UpdatesPage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       {/* ─── Modern Hero Header ─── */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-brand-green via-brand-green to-brand-green/90 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:border-b dark:border-slate-800 px-6 py-14 text-white sm:px-8 lg:px-10 lg:py-16">
-        <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 -translate-y-12 translate-x-12 rounded-full bg-brand-blue/20 blur-3xl" />
+      <section className="relative overflow-hidden bg-brand-green px-6 py-14 text-white sm:px-8 lg:px-10 lg:py-16 shadow-inner">
+        <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 -translate-y-12 translate-x-12 rounded-full bg-white/10 blur-3xl" />
         <div className="mx-auto max-w-4xl text-center relative z-10">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-white/90 backdrop-blur">
-            <span className="h-2 w-2 rounded-full bg-brand-blue animate-pulse" />
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-sky-light backdrop-blur">
+            <span className="h-2 w-2 rounded-full bg-brand-sky animate-pulse" />
             Editorial Feed &bull; Official Notices 2025
           </div>
-          <h1 className="mt-4 text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl">
+          <h1 className="mt-4 text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl lg:text-5xl">
             Editorial Feed &amp; Official Notices
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/90">

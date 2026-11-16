@@ -136,14 +136,14 @@ export default function EventsPage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       {/* ─── Modern Hero Header ─── */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-brand-green via-brand-green to-brand-green/90 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:border-b dark:border-slate-800 px-6 py-14 text-white sm:px-8 lg:px-10 lg:py-16">
-        <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 -translate-y-12 translate-x-12 rounded-full bg-brand-blue/20 blur-3xl" />
+      <section className="relative overflow-hidden bg-brand-green px-6 py-14 text-white sm:px-8 lg:px-10 lg:py-16 shadow-inner">
+        <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 -translate-y-12 translate-x-12 rounded-full bg-white/10 blur-3xl" />
         <div className="mx-auto max-w-4xl text-center relative z-10">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-white/90 backdrop-blur">
-            <span className="h-2 w-2 rounded-full bg-brand-blue animate-pulse" />
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-sky-light backdrop-blur">
+            <span className="h-2 w-2 rounded-full bg-brand-sky animate-pulse" />
             Accredited CPD Trainings &bull; 2025 Calendar
           </div>
-          <h1 className="mt-4 text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl">
+          <h1 className="mt-4 text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl lg:text-5xl">
             Events &amp; Practitioner Trainings
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/90">
@@ -194,7 +194,7 @@ export default function EventsPage() {
               className="group rounded-xl border border-border bg-surface p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
             >
               <div className="flex items-center justify-between">
-                <span className="rounded-full bg-brand-blue/30 px-3 py-1 text-[11px] font-extrabold text-slate-900">
+                <span className="rounded-full bg-brand-sky-light px-3 py-1 text-[11px] font-extrabold text-brand-sky">
                   {event.category}
                 </span>
                 <span className="text-xs font-bold text-brand-green">{event.schedule}</span>
@@ -230,7 +230,7 @@ export default function EventsPage() {
       {/* ---- Past Activity Archive with Real Photos ---- */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mb-8 text-center">
-          <span className="rounded-full bg-brand-blue/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-slate-900">
+          <span className="rounded-full bg-brand-sky-light px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-sky">
             Activity Record
           </span>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
@@ -255,7 +255,7 @@ export default function EventsPage() {
               <div className="p-4">
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="font-bold text-brand-green">{event.date}</span>
-                  <span className="rounded-full bg-brand-blue/30 px-2 py-0.5 font-bold text-slate-900">{event.category}</span>
+                  <span className="rounded-full bg-brand-sky-light px-2 py-0.5 font-bold text-brand-sky">{event.category}</span>
                 </div>
                 <h3 className="mt-2 text-sm font-bold text-foreground line-clamp-2">{event.title}</h3>
                 <p className="mt-1 text-xs text-slate-500 line-clamp-2">{event.summary}</p>

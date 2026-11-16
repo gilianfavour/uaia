@@ -15,14 +15,16 @@ This file provides guidance to Bwat when working with code in this repository.
 ## Brand Identity
 
 **Colors** (use existing tokens; never invent new palette values):
-- Primary brand green: `#1f5f3d` — use class `bg-brand-green` / `text-brand-green` or Tailwind native `bg-emerald-950` / `text-emerald-950`
-- Brand yellow/amber accent: `#f7c948` — use class `bg-brand-yellow` / `text-brand-yellow` or Tailwind native `bg-amber-400` / `text-amber-400`
-- Background / surface: `#f8f9f6` (CSS var `--background`)
-- Foreground / text: `#1f2937` (CSS var `--foreground`, also slate-700)
-- White surface: `#ffffff`
-- Border / muted: `#e2e8f0` (slate-100, slate-200)
-- Dark headings: `#0f172a` (slate-900) or `#052e16` (emerald-950)
-- Muted text: `#cbd5e1` (slate-300)
+- Primary brand green: `#2a7a3b` — logo-matched brighter green — use `bg-brand-green` / `text-brand-green`
+- Brand green light: `#e6f4ea` — pale mint for subtle chip/pill backgrounds — use `bg-brand-green-light` / `text-brand-green-light`
+- Brand sky: `#5bacd4` — logo oval sky blue, used for icons and text accents — use `bg-brand-sky` / `text-brand-sky`
+- Brand sky light: `#cce9f7` — pale sky for badge backgrounds — use `bg-brand-sky-light` / `text-brand-sky-light`
+- **Yellow (`brand-yellow`) has been retired** — do not use it; use sky blue tokens for all secondary accents
+- Background: `#f7f9fb` (CSS var `--background`) — cool-tinted off-white
+- Surface: `#ffffff` (CSS var `--surface`)
+- Surface secondary: `#eef4f8` (CSS var `--surface-secondary`) — sky-tinted panel
+- Foreground / text: `#111827` (CSS var `--foreground`)
+- Border: `#dde6ed` (CSS var `--border`)
 
 **Typography**:
 - Display / heading: `"Inter", "Segoe UI", Arial, sans-serif` (CSS var `--font-sans`)
@@ -30,11 +32,11 @@ This file provides guidance to Bwat when working with code in this repository.
 - Serif: `"Georgia", serif` (unused in current codebase)
 
 **Geometry**:
-- Border radius: custom — typically `rounded-xl` (0.75rem), `rounded-2xl` (1rem), `rounded-[2rem]` (2rem), or `rounded-4xl` (2rem via Tailwind v4)
+- Border radius: custom — typically `rounded-xl` (0.75rem), `rounded-2xl` (1rem), or `rounded-full` for pills
 - Spacing scale: default Tailwind (px-4, px-6, px-8, py-16, etc.)
-- Shadows: custom `shadow-[0_30px_100px_rgba(4,34,24,0.08)]` pattern common; also `shadow-sm`, `shadow-md`
+- Shadows: `shadow-sm`, `shadow-md` for cards; `shadow-lg` / `shadow-2xl` for modals and CTAs
 
-**Visual language**: Premium editorial — deep emerald green with warm amber accents, generous whitespace, large border radii, subtle shadow depth, and staggered motion reveal animations.
+**Visual language**: Clean and modern — bright forest green paired with logo sky blue, cool-tinted off-white surfaces, generous whitespace, large border radii, subtle shadow depth, and staggered motion reveal animations. Hero sections use a two-tone green gradient with sky-blue accents. Primary CTAs on dark/green backgrounds use a white pill with green text (or outlined pill). Yellow is not used anywhere.
 
 ## Motion Utility Classes
 
@@ -54,8 +56,8 @@ Defined in `app/globals.css` and available on any element:
 - Use `import Link from "next/link"` for internal navigation — not plain `<a>` tags for app-internal routes.
 - Tailwind v4 syntax: `@import "tailwindcss"` in CSS, `@theme inline { ... }` for custom tokens. No `@tailwind base/components/utilities` directives.
 - CSS custom properties go in `:root`, then mapped in `@theme inline` block. Both the CSS var and the `@theme` name work as Tailwind classes.
-- Brand token classes: `bg-brand-green`, `bg-brand-yellow`, `text-brand-green`, `text-brand-yellow` are all available and preferred for brand-specific elements. Tailwind v4 native `bg-emerald-950`, `bg-amber-400` etc. are also valid.
-- Page structure pattern: `<main className="min-h-screen bg-[#f8f9f6] text-slate-700">` as root wrapper, with header `<section>` and content `<section>`s inside.
+- Brand token classes: `bg-brand-green`, `bg-brand-sky`, `text-brand-green`, `text-brand-sky`, `bg-brand-sky-light`, `bg-brand-green-light` are all available and preferred for brand-specific elements.
+- Page structure pattern: `<main className="min-h-screen bg-background text-foreground">` as root wrapper, with header `<section>` and content `<section>`s inside.
 
 ## Architecture Notes
 

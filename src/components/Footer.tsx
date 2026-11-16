@@ -21,10 +21,10 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 sm:px-8 lg:grid-cols-[1.2fr_0.7fr_0.7fr_1fr] lg:px-10 lg:py-20">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <img src={getAssetPath('/logo.png')} alt="UIA logo" className="h-11 w-11 rounded-full object-cover" />
+            <img src={getAssetPath('/logo.png')} alt="UAIA logo" className="h-11 w-11 rounded-full object-cover" />
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-white">
-                UIA
+              <p className="text-sm font-extrabold uppercase tracking-[0.25em] text-white">
+                UAIA
               </p>
               <p className="text-xs text-white/60">Uganda Association for Impact Assessment</p>
             </div>

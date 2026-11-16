@@ -171,7 +171,7 @@ export default function ApplicationGuidePage() {
 
       {/* ─── Section C: Downloadable Template Widget ─── */}
       <section className="mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-brand-green/15 bg-brand-blue/20 p-6 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-brand-green/15 bg-brand-sky-light/40 p-6 sm:flex-row sm:items-center">
           <div className="max-w-xl">
             <h3 className="text-lg font-bold text-brand-green">
               Download Reference Template
